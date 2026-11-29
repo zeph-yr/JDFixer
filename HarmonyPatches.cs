@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 
@@ -167,9 +168,9 @@ namespace JDFixer
     [HarmonyPatch]
     internal class StandardLevelScenesTransitionSetupDataSOPatch
     {
-        private static MethodBase TargetMethod() => AccessTools.FirstMethod(typeof(StandardLevelScenesTransitionSetupDataSO),
-            m => m.Name == nameof(StandardLevelScenesTransitionSetupDataSO.Init) &&
-                 m.GetParameters().All(p => p.ParameterType != typeof(IBeatmapLevelData)));
+        // 1.44.1: Only one Init left and it takes IBeatmapLevelData. Patch every Init so 1.40's two overloads still work
+        private static IEnumerable<MethodBase> TargetMethods() => AccessTools.GetDeclaredMethods(typeof(StandardLevelScenesTransitionSetupDataSO))
+            .Where(m => m.Name == nameof(StandardLevelScenesTransitionSetupDataSO.Init));
 
         internal static void Postfix(GameplayModifiers gameplayModifiers, PracticeSettings practiceSettings)
         {
