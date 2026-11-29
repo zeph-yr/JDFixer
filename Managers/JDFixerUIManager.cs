@@ -37,6 +37,7 @@ namespace JDFixer.Managers
 
             levelDetail.didChangeDifficultyBeatmapEvent += LevelDetail_didChangeDifficultyBeatmapEvent;
             levelDetail.didChangeContentEvent += LevelDetail_didChangeContentEvent;
+            levelDetail.didActivateEvent += LevelDetail_didActivateEvent;
 
             if (Plugin.CheckForCustomCampaigns())
             {
@@ -57,6 +58,7 @@ namespace JDFixer.Managers
 
             levelDetail.didChangeDifficultyBeatmapEvent -= LevelDetail_didChangeDifficultyBeatmapEvent;
             levelDetail.didChangeContentEvent -= LevelDetail_didChangeContentEvent;
+            levelDetail.didActivateEvent -= LevelDetail_didActivateEvent;
 
             missionSelection.didSelectMissionLevelEvent -= MissionSelection_didSelectMissionLevelEvent_CC;
             missionSelection.didSelectMissionLevelEvent -= MissionSelection_didSelectMissionLevelEvent_Base;
@@ -86,6 +88,27 @@ namespace JDFixer.Managers
                 //Plugin.Log.Debug("Offset: " + arg1.selectedDifficultyBeatmap.noteJumpStartBeatOffset);
 
                 DiffcultyBeatmapUpdated(arg1.beatmapKey, arg1.beatmapLevel); //selectedDifficultyBeatmap);
+            }
+        }
+
+
+        // 1.44.1: SongCore replaces didChangeContentEvent when the level detail view first activates.
+        // That drops our handler and the event for the preselected map, so subscribe again and update right away
+        private void LevelDetail_didActivateEvent(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
+        {
+            //Plugin.Log.Debug("LevelDetail_didActivateEvent()");
+
+            if (!firstActivation)
+            {
+                return;
+            }
+
+            levelDetail.didChangeContentEvent -= LevelDetail_didChangeContentEvent;
+            levelDetail.didChangeContentEvent += LevelDetail_didChangeContentEvent;
+
+            if (levelDetail.beatmapLevel != null && levelDetail.beatmapKey.IsValid())
+            {
+                DiffcultyBeatmapUpdated(levelDetail.beatmapKey, levelDetail.beatmapLevel);
             }
         }
 
