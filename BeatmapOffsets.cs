@@ -22,11 +22,16 @@ namespace JDFixer
             //Plugin.Log.Debug("Create Snap Points");
             //Plugin.Log.Debug("Min: " + _selectedBeatmap_MinSlider + " " + _selectedBeatmap_MaxSlider);
 
+            // Issue #15: Snap to the beat grid, not to the map's offset. Round the offset to the nearest 1/n and move JD/RT with it
+            float snapped_offset = (float)System.Math.Round(_selectedBeatmap_Offset * PluginConfig.Instance.offset_fraction) / PluginConfig.Instance.offset_fraction;
+            _selectedBeatmap_JD_RT += (snapped_offset - _selectedBeatmap_Offset) * PluginConfig.Instance.offset_fraction * _selectedBeatmap_UnitOffset;
+            _selectedBeatmap_Offset = snapped_offset;
+
             Snap_Points.Clear();
             Snap_Points.Add(_selectedBeatmap_JD_RT);
 
             Offset_Points.Clear();
-            Offset_Points.Add("( 0, " + _selectedBeatmap_Offset.ToString("0.##") + " )");
+            Offset_Points.Add("( 0, " + _selectedBeatmap_Offset.ToString("0.######") + " )");
 
             float point = _selectedBeatmap_JD_RT + _selectedBeatmap_UnitOffset;
             int multiple = 1;
@@ -35,7 +40,7 @@ namespace JDFixer
                 Snap_Points.Add(point);
                 point += _selectedBeatmap_UnitOffset;
 
-                Offset_Points.Add("( " + multiple + "/" + PluginConfig.Instance.offset_fraction + ", " + (_selectedBeatmap_Offset + multiple / PluginConfig.Instance.offset_fraction).ToString("0.##") + " )");
+                Offset_Points.Add("( " + multiple + "/" + PluginConfig.Instance.offset_fraction + ", " + (_selectedBeatmap_Offset + multiple / PluginConfig.Instance.offset_fraction).ToString("0.######") + " )");
                 multiple += 1;
             }
 
@@ -46,7 +51,7 @@ namespace JDFixer
                 Snap_Points.Insert(0, point);
                 point -= _selectedBeatmap_UnitOffset;
 
-                Offset_Points.Insert(0, "( " + multiple + "/" + PluginConfig.Instance.offset_fraction + ", " + (_selectedBeatmap_Offset + multiple / PluginConfig.Instance.offset_fraction).ToString("0.##") + " )");
+                Offset_Points.Insert(0, "( " + multiple + "/" + PluginConfig.Instance.offset_fraction + ", " + (_selectedBeatmap_Offset + multiple / PluginConfig.Instance.offset_fraction).ToString("0.######") + " )");
                 multiple -= 1;
             }
 
