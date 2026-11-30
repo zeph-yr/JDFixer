@@ -35,7 +35,7 @@ Supports CustomCampaigns, Tournament Assistant, all flavors of Multiplayer, OST 
 - Setting `Automated Preferences` to `JumpDistance` or `ReactionTime` will override the JD and RT sliders
 - If you enable `Bypass Preferences if map is closer`, you **must** set base game settings to `Dynamic Default`
 - You can configure `Bypass Preferences if NJS is` equal to, less, or greater than `Lower` and `Upper Thresholds` in Mod Settings (or `/UserData/JDFixer.json` in ≤v5.x.x)
-- To enable `Snap JD and RT to beat fraction`, go to Mod Settings and toggle on `Separate JD and RT sliders` and set the fraction's denominator (eg. 1/3rd, 1/4th, 1/64th etc) using the slider
+- To enable `Snap JD and RT to beat fraction`, go to Mod Settings and toggle on `Separate JD and RT sliders` and set the fraction's denominator (1, 1/2, 1/4, 1/8, 1/16 or 1/32) using the slider
 - To configure song speed behavior, go to Mod Settings and choose one of the options. See [below](https://github.com/zeph-yr/JDFixer/edit/BS_1.26_Offset/README.md#understanding-song-speed-options) for a detailed explanation of how each option behaves.
 - Hover over menu in-game for additional explanations
 - **Requires BSIPA, BSML, and SiraUtil**
@@ -96,7 +96,7 @@ This works exactly the same as JD Preferences. The five examples above apply, ex
 To use this feature, toggle on `Separate JD and RT sliders`, `Snap JD and RT to fractions of a beat` and set the `Beat Fraction (1/n)` in Mod Settings. Enabling Automated Preferences overrides the snapped value. **The snap display consists of four values (A, B) JD RT.**
 
 **Given the current JD or RT slider value:**
-- **A:** This is how many fractions of a beat relative to the map's default offset that the map will run at.
+- **A:** This is how many fractions of a beat relative to the map's default offset that the map will run at. If the map's offset is not a multiple of 1/n, it is first rounded to the nearest 1/n so that notes spawn on the beat.
 - **B:** This is the equivalent absolute offset that the will map run at.
 - **JD:** This is the equivalent JD that the map will snap to and run at.
 - **RT:** This is the equivalent RT that the map will snap to and run at.

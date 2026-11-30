@@ -23,6 +23,9 @@ namespace JDFixer
             Plugin.Log = logger;
             PluginConfig.Instance = conf.Generated<PluginConfig>();
 
+            // Issue #15: Beat fraction is limited to powers of 2 up to 32. Move older values to the closest one
+            PluginConfig.Instance.offset_fraction = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.ClosestPowerOfTwo((int)PluginConfig.Instance.offset_fraction), 1, 32);
+
             zenjector.Install<JDFixerMenuInstaller>(Location.Menu);
             //TimeSetup.Inject(zenjector);
         }

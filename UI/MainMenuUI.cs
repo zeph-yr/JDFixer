@@ -90,17 +90,21 @@ namespace JDFixer.UI
         [UIComponent("offset_fraction_slider")]
         private SliderSetting Offset_Fraction_Slider;
 
+        // Issue #15: Slider steps are powers of 2, n = 2^step
         [UIValue("offset_fraction_value")]
-        private float Offset_Fraction_Value
+        private int Offset_Fraction_Value
         {
-            get => PluginConfig.Instance.offset_fraction;
+            get => (int)Math.Round(Math.Log(PluginConfig.Instance.offset_fraction, 2));
             set
             {
-                PluginConfig.Instance.offset_fraction = value;
+                PluginConfig.Instance.offset_fraction = 1 << value;
             }
         }
+        [UIAction("offset_fraction_formatter")]
+        private string Offset_Fraction_Formatter(int value) => (1 << value).ToString();
+
         [UIAction("set_offset_fraction")]
-        private void Set_Offset_Fraction(float value)
+        private void Set_Offset_Fraction(int value)
         {
             Offset_Fraction_Value = value;
         }
